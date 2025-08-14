@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BongoBuddy - Discover West Bengal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF6B35;
+            --primary-red: #D32F2F;
+            --accent-gold: #FFD700;
+            --text-dark: #2C2C2C;
+            --text-light: #666;
+            --bg-cream: #FFF8F0;
+            --bg-white: #FFFFFF;
+            --border-light: #E0E0E0;
+            --success-green: #4CAF50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, #FFF 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-red) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo::before {
+            content: "🏛️";
+            margin-right: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .language-toggle {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .language-toggle.active {
+            background: rgba(255,255,255,0.4);
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+
+        .voice-btn {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn:hover {
+            background: var(--primary-red);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: var(--bg-white);
+            border: 2px solid var(--border-light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .action-card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Featured Destinations */
+        .featured-section {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title h2 {
+            color: var(--text-dark);
+        }
+
+        .view-all {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .destination-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .destination-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, var(--primary-orange), var(--primary-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .destination-info {
+            padding: 1rem;
+        }
+
+        .destination-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-rating {
+            color: var(--accent-gold);
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: var(--bg-white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .chat-title {
+            font-weight: 600;
+        }
+
+        .chat-status {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            padding: 1.5rem;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+        }
+
+        .message-content {
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .ai-message .message-content {
+            background: var(--bg-cream);
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            text-align: right;
+        }
+
+        .user-message .message-content {
+            background: var(--primary-orange);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 25px;
+            resize: none;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        .send-btn {
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .weather-temp {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .weather-icon {
+            font-size: 2.5rem;
+        }
+
+        /* Offline Indicator */
+        .offline-banner {
+            background: var(--success-green);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .offline-banner.show {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-container {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        /* Bengali Typography */
+        .bengali-text {
+            font-family: 'SolaimanLipi', 'Kalpurush', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Cultural Patterns */
+        .cultural-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--accent-gold) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--primary-orange) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.1;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        📱 Offline Mode Active - Cached content available
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">BongoBuddy</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#culture">Culture</a></li>
+                    <li><a href="#guides">Guides</a></li>
+                    <li><a href="#events">Events</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <button class="language-toggle active" onclick="setLanguage('en')" id="langEn">EN</button>
+                <button class="language-toggle" onclick="setLanguage('bn')" id="langBn">বাং</button>
+                <button class="language-toggle" onclick="setLanguage('hi')" id="langHi">हिं</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Hero Section -->
+            <section class="hero-section fade-in">
+                <div class="cultural-pattern"></div>
+                <h1 class="hero-title">Discover West Bengal</h1>
+                <p class="hero-subtitle">Your AI-powered cultural companion for exploring the heritage of West Bengal</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Ask me about places, culture, or plan your trip..." id="searchInput">
+                    <button class="voice-btn" onclick="startVoiceSearch()" title="Voice Search">🎤</button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="action-card" onclick="quickAction('itinerary')">
+                        <div class="action-card-icon">🗺️</div>
+                        <div class="action-card-title">Plan Itinerary</div>
+                        <div class="action-card-desc">Get personalized trip plans</div>
+                    </div>
+                    <div class="action-card" onclick="quickAction('heritage')">
+                        <div class="action-card-icon">🏛️</div>
+                        <div class="action-card-title">Heritage Sites</div>
+                        <div class="action-card-desc">Explore historical places</div>
+                    </div>
+                    <div class="action-card" onclick="quickAction('culture')">
+                        <div class="action-card-icon">🎭</div>
+                        <div class="action-card-title">Cultural Events</div>
+                        <div class="action-card-desc">Festivals & celebrations</div>
+                    </div>
+                    <div class="action-card" onclick="quickAction('food')">
+                        <div class="action-card-icon">🍛</div>
+                        <div class="action-card-title">Local Cuisine</div>
+                        <div class="action-card-desc">Authentic Bengali food</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Destinations -->
+            <section class="featured-section">
+                <div class="section-title">
+                    <h2>Featured Destinations</h2>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                
+                <div class="destinations-grid">
+                    <div class="destination-card" onclick="exploreDestination('victoria-memorial')">
+                        <div class="destination-image">🏛️</div>
+                        <div class="destination-info">
+                            <div class="destination-name">Victoria Memorial</div>
+                            <div class="destination-desc">Iconic marble monument in Kolkata</div>
+                            <div class="destination-rating">⭐⭐⭐⭐⭐ 4.8</div>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card" onclick="exploreDestination('darjeeling')">
+                        <div class="destination-image">🏔️</div>
+                        <div class="destination-info">
+                            <div class="destination-name">Darjeeling</div>
+                            <div class="destination-desc">Queen of Hills with tea gardens</div>
+                            <div class="destination-rating">⭐⭐⭐⭐⭐ 4.7</div>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card" onclick="exploreDestination('sundarbans')">
+                        <div class="destination-image">🐅</div>
+                        <div class="destination-info">
+                            <div class="destination-name">Sundarbans</div>
+                            <div class="destination-desc">Royal Bengal Tiger habitat</div>
+                            <div class="destination-rating">⭐⭐⭐⭐ 4.6</div>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card" onclick="exploreDestination('shantiniketan')">
+                        <div class="destination-image">🎨</div>
+                        <div class="destination-info">
+                            <div class="destination-name">Shantiniketan</div>
+                            <div class="destination-desc">Tagore's cultural heritage</div>
+                            <div class="destination-rating">⭐⭐⭐⭐ 4.5</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+            <!-- Weather Widget -->
+            <div class="weather-widget">
+                <div class="weather-info">
+                    <div>
+                        <div>Kolkata</div>
+                        <div class="weather-temp">28°C</div>
+                        <div>Partly Cloudy</div>
+                    </div>
+                    <div class="weather-icon">⛅</div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="ai-avatar">🤖</div>
+                    <div>
+                        <div class="chat-title">BongoBuddy AI</div>
+                        <div class="chat-status">Ready to help you explore</div>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-content">
+                            Namaskar! 🙏 I'm your cultural guide to West Bengal. How can I help you explore our beautiful state today?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container" style="position: relative;">
+                    <textarea class="chat-input" placeholder="Ask me anything about West Bengal..." rows="2" id="chatInput"></textarea>
+                    <button class="send-btn" onclick="sendMessage()">📤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'en';
+        let isOffline = false;
+
+        // Language content
+        const languageContent = {
+            en: {
+                title: 'Discover West Bengal',
+                subtitle: 'Your AI-powered cultural companion for exploring the heritage of West Bengal',
+                searchPlaceholder: 'Ask me about places, culture, or plan your trip...',
+                planItinerary: 'Plan Itinerary',
+                planItineraryDesc: 'Get personalized trip plans',
+                heritageSites: 'Heritage Sites',
+                heritageSitesDesc: 'Explore historical places',
+                culturalEvents: 'Cultural Events',
+                culturalEventsDesc: 'Festivals & celebrations',
+                localCuisine: 'Local Cuisine',
+                localCuisineDesc: 'Authentic Bengali food',
+                featuredDestinations: 'Featured Destinations',
+                viewAll: 'View All →',
+                aiGreeting: "Namaskar! 🙏 I'm your cultural guide to West Bengal. How can I help you explore our beautiful state today?",
+                chatPlaceholder: 'Ask me anything about West Bengal...',
+                readyToHelp: 'Ready to help you explore'
+            },
+            bn: {
+                title: 'পশ্চিমবঙ্গ আবিষ্কার করুন',
+                subtitle: 'পশ্চিমবঙ্গের ঐতিহ্য অন্বেষণের জন্য আপনার AI-চালিত সাংস্কৃতিক সঙ্গী',
+                searchPlaceholder: 'স্থান, সংস্কৃতি সম্পর্কে জিজ্ঞাসা করুন বা আপনার ভ্রমণ পরিকল্পনা করুন...',
+                planItinerary: 'ভ্রমণ পরিকল্পনা',
+                planItineraryDesc: 'ব্যক্তিগত ভ্রমণ পরিকল্পনা পান',
+                heritageSites: 'ঐতিহ্যবাহী স্থান',
+                heritageSitesDesc: 'ঐতিহাসিক স্থানগুলি অন্বেষণ করুন',
+                culturalEvents: 'সাংস্কৃতিক অনুষ্ঠান',
+                culturalEventsDesc: 'উৎসব ও উদযাপন',
+                localCuisine: 'স্থানীয় খাবার',
+                localCuisineDesc: 'খাঁটি বাঙালি খাবার',
+                featuredDestinations: 'বিশেষ গন্তব্যস্থল',
+                viewAll: 'সব দেখুন →',
+                aiGreeting: "নমস্কার! 🙏 আমি আপনার পশ্চিমবঙ্গের সাংস্কৃতিক গাইড। আজ আমাদের সুন্দর রাজ্য অন্বেষণে আপনাকে কীভাবে সাহায্য করতে পারি?",
+                chatPlaceholder: 'পশ্চিমবঙ্গ সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন...',
+                readyToHelp: 'আপনাকে অন্বেষণে সাহায্য করতে প্রস্তুত'
+            },
+            hi: {
+                title: 'पश्चिम बंगाल की खोज करें',
+                subtitle: 'पश्चिम बंगाल की विरासत की खोज के लिए आपका AI-संचालित सांस्कृतिक साथी',
+                searchPlaceholder: 'स्थानों, संस्कृति के बारे में पूछें या अपनी यात्रा की योजना बनाएं...',
+                planItinerary: 'यात्रा योजना',
+                planItineraryDesc: 'व्यक्तिगत यात्रा योजनाएं प्राप्त करें',
+                heritageSites: 'विरासत स्थल',
+                heritageSitesDesc: 'ऐतिहासिक स्थानों का अन्वेषण करें',
+                culturalEvents: 'सांस्कृतिक कार्यक्रम',
+                culturalEventsDesc: 'त्योहार और उत्सव',
+                localCuisine: 'स्थानीय व्यंजन',
+                localCuisineDesc: 'प्रामाणिक बंगाली भोजन',
+                featuredDestinations: 'विशेष गंतव्य',
+                viewAll: 'सभी देखें →',
+                aiGreeting: "नमस्कार! 🙏 मैं पश्चिम बंगाल का आपका सांस्कृतिक गाइड हूं। आज मैं आपको हमारे खूबसूरत राज्य की खोज में कैसे मदद कर सकता हूं?",
+                chatPlaceholder: 'पश्चिम बंगाल के बारे में कुछ भी पूछें...',
+                readyToHelp: 'आपकी खोज में मदद करने के लिए तैयार'
+            }
+        };
+
+        // Language Selector
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update active button
+            document.querySelectorAll('.language-toggle').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`).classList.add('active');
+            
+            // Update content
+            const content = languageContent[lang];
+            document.querySelector('.hero-title').textContent = content.title;
+            document.querySelector('.hero-subtitle').textContent = content.subtitle;
+            document.getElementById('searchInput').placeholder = content.searchPlaceholder;
+            document.getElementById('chatInput').placeholder = content.chatPlaceholder;
+            
+            // Update quick action cards
+            const actionCards = document.querySelectorAll('.action-card');
+            const actionKeys = ['planItinerary', 'heritageSites', 'culturalEvents', 'localCuisine'];
+            const actionDescKeys = ['planItineraryDesc', 'heritageSitesDesc', 'culturalEventsDesc', 'localCuisineDesc'];
+            
+            actionCards.forEach((card, index) => {
+                const title = card.querySelector('.action-card-title');
+                const desc = card.querySelector('.action-card-desc');
+                if (title) title.textContent = content[actionKeys[index]];
+                if (desc) desc.textContent = content[actionDescKeys[index]];
+            });
+            
+            // Update featured destinations section
+            const sectionTitle = document.querySelector('.section-title h2');
+            const viewAllLink = document.querySelector('.view-all');
+            if (sectionTitle) sectionTitle.textContent = content.featuredDestinations;
+            if (viewAllLink) viewAllLink.textContent = content.viewAll;
+            
+            // Update chat
+            const chatStatus = document.querySelector('.chat-status');
+            if (chatStatus) chatStatus.textContent = content.readyToHelp;
+            
+            // Update AI greeting if it's the first message
+            const firstMessage = document.querySelector('.ai-message .message-content');
+            if (firstMessage && (firstMessage.textContent.includes("Namaskar") || firstMessage.textContent.includes("নমস্কার") || firstMessage.textContent.includes("नमस्कार"))) {
+                firstMessage.textContent = content.aiGreeting;
+            }
+        }
+
+        // Voice Search
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                
+                // Set language based on current selection
+                const langCodes = {
+                    'en': 'en-US',
+                    'bn': 'bn-BD',
+                    'hi': 'hi-IN'
+                };
+                recognition.lang = langCodes[currentLanguage] || 'en-US';
+                
+                recognition.onstart = () => {
+                    document.querySelector('.voice-btn').style.background = '#D32F2F';
+                };
+                
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('searchInput').value = transcript;
+                    handleSearch(transcript);
+                };
+                
+                recognition.onend = () => {
+                    document.querySelector('.voice-btn').style.background = '#FF6B35';
+                };
+                
+                recognition.start();
+            } else {
+                const messages = {
+                    'en': 'Voice search not supported in this browser',
+                    'bn': 'এই ব্রাউজারে ভয়েস সার্চ সমর্থিত নয়',
+                    'hi': 'इस ब्राउज़र में वॉयस सर्च समर्थित नहीं है'
+                };
+                alert(messages[currentLanguage]);
+            }
+        }
+
+        // Quick Actions
+        function quickAction(type) {
+            const messages = {
+                itinerary: "I'd like to plan a 3-day itinerary for West Bengal",
+                heritage: "Show me heritage sites in West Bengal",
+                culture: "What cultural events are happening this month?",
+                food: "Recommend authentic Bengali restaurants"
+            };
+            
+            addChatMessage(messages[type], 'user');
+            setTimeout(() => {
+                const responses = {
+                    itinerary: "I'd love to help you plan a 3-day West Bengal adventure! What's your budget and interests? Are you interested in heritage sites, nature, culture, or a mix of everything?",
+                    heritage: "West Bengal has amazing heritage sites! Here are the top ones:\n\n🏛️ Victoria Memorial - Colonial architecture\n🏰 Cooch Behar Palace - Royal heritage\n🕌 Hazarduari Palace - 1000 doors\n⛩️ Dakshineswar Temple - Spiritual significance\n\nWhich one interests you most?",
+                    culture: "This month has exciting cultural events:\n\n🎭 Kolkata Book Fair - Jan 30-Feb 12\n🎨 Folk Dance Festival - Shantiniketan\n🎵 Rabindra Sangeet Concert - Rabindra Sadan\n🪔 Local Pujas at neighborhood temples\n\nWould you like details about any specific event?",
+                    food: "Bengali cuisine is incredible! Here are must-try places:\n\n🍛 6 Ballygunge Place - Traditional thali\n🐟 Bhojohori Manna - Fish curry specialist\n🍮 Balaram Mullick - Best sweets\n🦐 Oh! Calcutta - Modern Bengali\n\nWhat type of Bengali dish are you craving?"
+                };
+                addChatMessage(responses[type], 'ai');
+            }, 1000);
+        }
+
+        // Destination Explorer
+        function exploreDestination(destination) {
+            const destinationMessages = {
+                'victoria-memorial': "Tell me about Victoria Memorial",
+                'darjeeling': "I want to visit Darjeeling",
+                'sundarbans': "Plan a Sundarbans trip",
+                'shantiniketan': "Show me Shantiniketan attractions"
+            };
+            
+            addChatMessage(destinationMessages[destination], 'user');
+            
+            setTimeout(() => {
+                const responses = {
+                    'victoria-memorial': "Victoria Memorial is Kolkata's crown jewel! 👑\n\n📍 Location: Maidan area, Kolkata\n⏰ Timings: 10 AM - 6 PM (Closed on Monday)\n💰 Entry: ₹30 for Indians, ₹500 for foreigners\n\n✨ Highlights:\n• Stunning white marble architecture\n• Museum with British-era artifacts\n• Beautiful gardens for evening walks\n• Light & sound show after sunset\n\nBest time to visit: Early morning or late afternoon. Would you like directions or nearby attractions?",
+                    'darjeeling': "Darjeeling is magical! 🏔️ Here's your complete guide:\n\n🚂 How to reach: Toy Train from NJP\n🏨 Stay: Colonial hotels or homestays\n☕ Must-do: Tea garden tours\n🌅 Best views: Tiger Hill for sunrise\n\n📅 3-Day Itinerary:\nDay 1: Arrival + Mall Road\nDay 2: Tiger Hill + Tea estates\nDay 3: Ghoom Monastery + Peace Pagoda\n\nBest season: March-May & Oct-Dec. Need help with bookings?",
+                    'sundarbans': "Sundarbans adventure awaits! 🐅\n\n🛥️ How to reach: Boat from Godkhali\n🏞️ Duration: 2-3 days recommended\n🐯 Main attraction: Royal Bengal Tigers\n🦅 Wildlife: 260+ bird species\n\n🎯 Tour includes:\n• Mangrove forest safari\n• Crocodile spotting\n• Bird watching\n• Local village visits\n• Traditional boat rides\n\n💡 Pro tip: Carry binoculars and be patient for tiger sightings! When are you planning to visit?",
+                    'shantiniketan': "Shantiniketan - Where art meets soul! 🎨\n\n🏛️ Rabindranath Tagore's vision\n🎓 Visva-Bharati University campus\n🎭 Rich cultural heritage\n\n🎯 Must-visit:\n• Rabindra Bhavan Museum\n• Kala Bhavan (Art college)\n• Shantiniketan Griha\n• Tagore's Ashram\n• Local handicraft markets\n\n📅 Best time: Winter months\n🎪 Special: Poila Boishakh celebrations\n\nInterested in cultural workshops or just sightseeing?"
+                };
+                addChatMessage(responses[destination], 'ai');
+            }, 1000);
+        }
+
+        // Search Handler
+        function handleSearch(query) {
+            if (query.trim()) {
+                addChatMessage(query, 'user');
+                
+                setTimeout(() => {
+                    // Simple AI response simulation
+                    let response = "I'd be happy to help you with that! ";
+                    
+                    if (query.toLowerCase().includes('food') || query.toLowerCase().includes('restaurant')) {
+                        response += "For Bengali cuisine, I recommend trying fish curry, biryani, and sweets like rasgulla. Would you like specific restaurant recommendations?";
+                    } else if (query.toLowerCase().includes('weather')) {
+                        response += "The weather in West Bengal is currently pleasant. Best time to visit most places is between October to March. Which specific location are you asking about?";
+                    } else if (query.toLowerCase().includes('festival') || query.toLowerCase().includes('event')) {
+                        response += "West Bengal has vibrant festivals year-round! Durga Puja, Kali Puja, and Poila Boishakh are major ones. Are you looking for current events or planning for a specific time?";
+                    } else {
+                        response += "Could you be more specific about what you'd like to know? I can help with destinations, culture, food, events, or trip planning!";
+                    }
+                    
+                    addChatMessage(response, 'ai');
+                }, 1000);
+            }
+        }
+
+        // Chat Functions
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.textContent = message;
+            
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                handleSearch(message);
+                input.value = '';
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch(e.target.value);
+            }
+        });
+
+        // Offline Detection
+        window.addEventListener('online', () => {
+            isOffline = false;
+            document.getElementById('offlineBanner').classList.remove('show');
+        });
+
+        window.addEventListener('offline', () => {
+            isOffline = true;
+            document.getElementById('offlineBanner').classList.add('show');
+        });
+
+        // Initialize default language on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('en');
+        });
+
+        // Auto-hide offline banner after 3 seconds
+        setTimeout(() => {
+            if (navigator.onLine === false) {
+                document.getElementById('offlineBanner').classList.add('show');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
